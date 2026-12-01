@@ -12,10 +12,25 @@ import TermsAndConditions from './pages/TermsAndConditions';
 export const GA4_MEASUREMENT_ID = import.meta.env.VITE_GA4_MEASUREMENT_ID || '';
 
 function RouteEffects() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    let frame;
+    if (hash) {
+      frame = window.requestAnimationFrame(() => {
+        const target = document.getElementById(hash.slice(1));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        else window.scrollTo({ top: 0, behavior: 'auto' });
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [pathname, hash]);
+
+  useEffect(() => {
     if (GA4_MEASUREMENT_ID && !document.querySelector('script[data-ga4]')) {
       const script = document.createElement('script');
       script.async = true;

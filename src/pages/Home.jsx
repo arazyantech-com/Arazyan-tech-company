@@ -3,6 +3,7 @@ import { ArrowRight, CheckCircle2, ShieldCheck, Zap } from 'lucide-react';
 import PageMeta from '../components/PageMeta';
 import SectionTitle from '../components/SectionTitle';
 import ServiceCard from '../components/ServiceCard';
+import { expertAdvisors } from '../data/expertAdvisors';
 import { services } from '../data/services';
 
 export default function Home() {
@@ -26,6 +27,52 @@ export default function Home() {
         <div className="mx-auto max-w-7xl">
           <SectionTitle eyebrow="Our capabilities" title="Technology services built around clear needs" description="Explore the areas in which Arazyan Technologies can support digital products and technology initiatives." />
           <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{services.slice(0, 6).map((service) => <ServiceCard key={service.title} service={service} />)}</div>
+        </div>
+      </section>
+
+      <section id="expert-advisors-preview" className="px-5 py-20 md:px-8 md:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-3xl">
+            <p className="eyebrow">Trading technology</p>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-white md:text-4xl">Discover Our Expert Advisors</h2>
+            <p className="mt-5 leading-7 text-slate-400">Explore intelligent trading technology designed to support your trading experience. Choose the EA that suits your needs.</p>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {expertAdvisors.map((product) => (
+              <article key={product.id} className="glass-card group overflow-hidden rounded-3xl transition duration-300 hover:-translate-y-1 hover:shadow-soft motion-reduce:transition-none">
+                <div className="relative overflow-hidden">
+                  <img
+                    src={product.image}
+                    alt={product.imageAlt}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.04] motion-reduce:transition-none"
+                  />
+                  <div className={`absolute inset-0 bg-gradient-to-tr ${product.imageTint}`} />
+                  <span className={`absolute left-5 top-5 rounded-full border px-3 py-1 text-[11px] font-bold tracking-[0.16em] backdrop-blur ${product.badgeClass}`}>
+                    {product.category}
+                  </span>
+                  <span className="absolute bottom-5 left-5 text-xs font-medium uppercase tracking-[0.16em] text-white/80">
+                    Expert Advisor
+                  </span>
+                </div>
+                <div className="p-6 md:p-7">
+                  <div className="flex items-start justify-between gap-4">
+                    <h3 className="text-xl font-semibold text-white">{product.name}</h3>
+                    <p className={`shrink-0 text-xl font-bold tracking-tight ${product.priceClass}`}>{product.priceLabel}</p>
+                  </div>
+                  <p className="mt-3 min-h-12 text-sm leading-6 text-slate-400">{product.homeDescription}</p>
+                  <Link
+                    to={`/trading-technology#${product.id}`}
+                    className="secondary-button mt-6 w-full"
+                    aria-label={`More details about ${product.name}`}
+                  >
+                    More Details <ArrowRight size={16} />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

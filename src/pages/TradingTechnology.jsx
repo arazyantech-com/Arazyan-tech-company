@@ -1,6 +1,8 @@
 import { ArrowDownRight, ArrowRight, BarChart3, Bot, Code2, MonitorUp } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import ExpertAdvisorRequestActions from '../components/ExpertAdvisorRequestActions';
 import PageMeta from '../components/PageMeta';
+import { expertAdvisors } from '../data/expertAdvisors';
 
 const services = [
   {
@@ -92,6 +94,55 @@ export default function TradingTechnology() {
                   <h3 className="text-xl font-semibold leading-snug text-white md:text-2xl">{title}</h3>
                   <p className="mt-4 text-sm leading-7 text-slate-400">{description}</p>
                   <p className="mt-5 border-t border-white/5 pt-4 text-xs leading-6 text-slate-500">{detail}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="expert-advisors" className="px-5 py-20 md:px-8 md:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-3xl">
+            <p className="eyebrow">Our products</p>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-white md:text-4xl">Expert Advisors</h2>
+            <p className="mt-5 leading-7 text-slate-400">Explore product details and contact us to request a purchase or free access. Requests are handled directly; this page does not process payments or provide automatic downloads.</p>
+          </div>
+          <div className="mt-12 space-y-8">
+            {expertAdvisors.map((product) => (
+              <article id={product.id} key={product.id} className="scroll-mt-24 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.025] shadow-soft">
+                <div className="grid lg:grid-cols-2">
+                  <div className="relative min-h-64 overflow-hidden lg:min-h-full">
+                    <img
+                      src={product.image}
+                      alt={product.imageAlt}
+                      loading="lazy"
+                      decoding="async"
+                      className="absolute inset-0 h-full w-full object-cover"
+                    />
+                    <div className={`absolute inset-0 bg-gradient-to-tr ${product.imageTint}`} />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#030014]/70 via-transparent to-[#030014]/10" />
+                    <span className={`absolute left-6 top-6 rounded-full border px-3 py-1.5 text-xs font-bold tracking-[0.16em] backdrop-blur ${product.badgeClass}`}>
+                      {product.category}
+                    </span>
+                    <p className="absolute bottom-6 left-6 text-sm font-medium uppercase tracking-[0.16em] text-white/80">
+                      {product.edition}
+                    </p>
+                  </div>
+                  <div className="p-6 md:p-8 lg:p-10">
+                    <p className="eyebrow">Arazyan Expert Advisor</p>
+                    <h3 className="mt-3 text-2xl font-bold tracking-tight text-white md:text-3xl">{product.name}</h3>
+                    <p className="mt-4 text-sm leading-7 text-slate-400">{product.description}</p>
+                    <div className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-white/10 pb-6">
+                      <span className={`text-3xl font-bold tracking-tight ${product.priceClass}`}>{product.priceLabel}</span>
+                      <span className="text-sm text-slate-500">{product.price === 0 ? 'Free edition' : 'Purchase request'}</span>
+                    </div>
+                    <div className="mt-5 rounded-2xl border border-white/5 bg-white/[0.02] p-4">
+                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-300">Performance statistics</p>
+                      <p className="mt-2 text-sm leading-6 text-slate-500">Verified statistics will be added here when available.</p>
+                    </div>
+                    <ExpertAdvisorRequestActions product={product} />
+                  </div>
                 </div>
               </article>
             ))}
