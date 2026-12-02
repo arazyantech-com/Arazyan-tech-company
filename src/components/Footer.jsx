@@ -30,9 +30,9 @@ export default function Footer() {
         <div>
           <h2 className="footer-heading">Contact</h2>
           <ul className="footer-list">
-            <li>{contactDetails.email || 'Email: To be added'}</li>
-            <li>{contactDetails.phone || 'Phone: To be added'}</li>
-            <li>{contactDetails.location || 'Location: To be added'}</li>
+            <li>{contactDetails.email || 'Email: Arazyantech@gmail.com'}</li>
+            <li>{contactDetails.phone || 'Phone: +251915231195'}</li>
+            <li>{contactDetails.location || 'Jigjigo'}</li>
           </ul>
           <div className="mt-5 flex flex-wrap gap-3">
             {socialLinks.filter((item) => item.url).map((item) => {
