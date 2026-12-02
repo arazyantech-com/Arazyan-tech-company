@@ -78,9 +78,9 @@ export default function Contact() {
             <h1 className="mt-4 text-4xl font-bold text-white md:text-5xl">Start a conversation</h1>
             <p className="mt-6 leading-8 text-slate-400">Share a project idea or technology challenge.</p>
             <div className="mt-8 space-y-3 text-sm text-slate-400">
-              <p><span className="text-slate-200">Email:</span> {contactDetails.email || 'Placeholder — to be added'}</p>
-              <p><span className="text-slate-200">Phone:</span> {contactDetails.phone || 'Placeholder — to be added'}</p>
-              <p><span className="text-slate-200">Location:</span> {contactDetails.location || 'Placeholder — to be added'}</p>
+              <p><span className="text-slate-200">Email:</span> {contactDetails.email || 'ARAZYANTECH@GMAIL.COM'}</p>
+              <p><span className="text-slate-200">Phone:</span> {contactDetails.phone || '+521915231195'}</p>
+              <p><span className="text-slate-200">Location:</span> {contactDetails.location || 'JIGJIGO'}</p>
             </div>
           </div>
 
