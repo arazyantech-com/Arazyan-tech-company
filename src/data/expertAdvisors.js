@@ -1,6 +1,3 @@
-// Set the company number in international format using digits only.
-export const WHATSAPP_PHONE_NUMBER = '';
-
 export const expertAdvisors = [
   {
     id: 'gold-hunter',
